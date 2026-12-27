@@ -45,7 +45,7 @@ spec:
         #!/bin/sh
         set -eu
         echo "Initializing source repository..."
-        mkdir source
+        mkdir -p source
         cd source
 
         git init
