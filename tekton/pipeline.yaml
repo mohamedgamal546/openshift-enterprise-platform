@@ -1,0 +1,33 @@
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  name: enterprise-frontend-ci-cd
+spec:
+  params:
+    - name: repo-url
+      type: string
+    - name: revision
+      type: string
+      default: main
+
+  workspaces:
+    - name: shared-workspace
+
+  tasks:
+    - name: build-frontend
+      taskRef:
+        name: build-frontend
+      params:
+        - name: repo-url
+          value: $(params.repo-url)
+        - name: revision
+          value: $(params.revision)
+      workspaces:
+        - name: shared-workspace
+          workspace: shared-workspace
+
+    - name: deploy-frontend
+      runAfter:
+        - build-frontend
+      taskRef:
+        name: deploy-frontend

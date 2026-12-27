@@ -1,0 +1,20 @@
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  generateName: enterprise-frontend-run-
+spec:
+  pipelineRef:
+    name: enterprise-frontend-ci-cd
+
+  taskRunTemplate:
+    serviceAccountName: pipeline
+
+  params:
+    - name: repo-url
+      value: https://github.com/mohamedgamal546/openshift-enterprise-platform.git
+    - name: revision
+      value: main
+
+  workspaces:
+    - name: shared-workspace
+      emptyDir: {}
