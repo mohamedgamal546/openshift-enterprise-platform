@@ -44,15 +44,34 @@ spec:
       script: |
         #!/bin/sh
         set -eu
-        echo "Cloning source repository..."
-        git clone \
-          --depth 1 \
-          --branch "$(params.revision)" \
-          "$(params.repo-url)" \
-          source
-        test -f source/frontend/Dockerfile
-        test -f source/frontend/index.html
+        echo "Initializing source repository..."
+        mkdir source
+        cd source
+
+        git init
+        git remote add origin "$(params.repo-url)"
+
+        echo "Fetching requested commit: $(params.revision)"
+        git fetch --depth 1 origin "$(params.revision)"
+        git checkout --detach FETCH_HEAD
+
+        ACTUAL_COMMIT="$(git rev-parse HEAD)"
+        EXPECTED_COMMIT="$(params.revision)"
+
+        if [ "${#EXPECTED_COMMIT}" -eq 40 ]; then
+          NORMALIZED_SHA="$(printf '%s' "$EXPECTED_COMMIT" | tr 'A-F' 'a-f')"
+
+          if [ "$ACTUAL_COMMIT" != "$NORMALIZED_SHA" ]; then
+            echo "ERROR: Checked out commit does not match requested SHA."
+            exit 1
+          fi
+        fi
+
+        test -f frontend/Dockerfile
+        test -f frontend/index.html
+
         echo "Source checkout completed successfully."
+        echo "Verified commit: $ACTUAL_COMMIT"
 
     - name: build
       image: quay.io/openshift/origin-cli@sha256:d893d4208d911e69d18282e896cc7f447324dd8a00a9a31de64ae1a8fa37eb9b
