@@ -1,0 +1,96 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: github-webhook-receiver
+  namespace: mohamed-nasser-dev
+  labels:
+    app: github-webhook-receiver
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: github-webhook-receiver
+  template:
+    metadata:
+      labels:
+        app: github-webhook-receiver
+    spec:
+      serviceAccountName: github-webhook
+      automountServiceAccountToken: true
+      containers:
+        - name: receiver
+          image: image-registry.openshift-image-registry.svc:5000/mohamed-nasser-dev/github-webhook-receiver:latest
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          env:
+            - name: GITHUB_WEBHOOK_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: github-webhook-secret
+                  key: GITHUB_WEBHOOK_SECRET
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            runAsNonRoot: true
+            seccompProfile:
+              type: RuntimeDefault
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 5
+            failureThreshold: 12
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 20
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: github-webhook-receiver
+  namespace: mohamed-nasser-dev
+spec:
+  selector:
+    app: github-webhook-receiver
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+---
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: github-webhook-receiver
+  namespace: mohamed-nasser-dev
+spec:
+  to:
+    kind: Service
+    name: github-webhook-receiver
+  port:
+    targetPort: http
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect
