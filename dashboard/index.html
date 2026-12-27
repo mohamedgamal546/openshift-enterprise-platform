@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enterprise Platform | OpenShift</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Inter, Arial, sans-serif;
+    background: #0b1120;
+    color: #e5e7eb;
+    min-height: 100vh;
+}
+
+header {
+    padding: 24px 5%;
+    background: #111827;
+    border-bottom: 1px solid #263247;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.brand h1 {
+    font-size: 22px;
+    color: #ffffff;
+}
+
+.brand p {
+    color: #94a3b8;
+    margin-top: 7px;
+    font-size: 13px;
+}
+
+.status {
+    color: #4ade80;
+    background: #123322;
+    border: 1px solid #166534;
+    padding: 9px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+main {
+    padding: 35px 5%;
+    max-width: 1450px;
+    margin: auto;
+}
+
+.welcome {
+    margin-bottom: 30px;
+}
+
+.welcome h2 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #94a3b8;
+    line-height: 1.6;
+}
+
+.section-title {
+    font-size: 17px;
+    margin: 28px 0 15px;
+    color: #cbd5e1;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 17px;
+}
+
+.card {
+    background: #151f31;
+    border: 1px solid #29364c;
+    padding: 22px;
+    border-radius: 12px;
+}
+
+.card small {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.card h3 {
+    font-size: 19px;
+    margin: 13px 0 8px;
+    color: #ffffff;
+}
+
+.card p {
+    color: #aab7ca;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.accent {
+    color: #60a5fa !important;
+}
+
+.green {
+    color: #4ade80 !important;
+}
+
+.info {
+    margin-top: 22px;
+    padding: 20px;
+    background: #111c2e;
+    border: 1px solid #29364c;
+    border-radius: 12px;
+}
+
+.info p {
+    color: #aab7ca;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #64748b;
+    font-size: 12px;
+    border-top: 1px solid #263247;
+    margin-top: 45px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">
+        <h1>Enterprise Platform</h1>
+        <p>OpenShift | DevSecOps | Platform Engineering</p>
+    </div>
+    <div class="status">● Application Operational</div>
+</header>
+
+<main>
+
+    <section class="welcome">
+        <h2>Platform Dashboard</h2>
+        <p>
+            Enterprise application deployment and infrastructure overview.
+            Running on Red Hat OpenShift Developer Sandbox.
+        </p>
+    </section>
+
+    <h3 class="section-title">Platform Architecture</h3>
+
+    <section class="grid">
+
+        <div class="card">
+            <small>01 / CONTAINER PLATFORM</small>
+            <h3 class="accent">OpenShift</h3>
+            <p>
+                Container workloads deployed and managed
+                through Red Hat OpenShift.
+            </p>
+        </div>
+
+        <div class="card">
+            <small>02 / DEPLOYMENT</small>
+            <h3>Deployment & ReplicaSets</h3>
+            <p>
+                Declarative application deployment,
+                replica management and health probes.
+            </p>
+        </div>
+
+        <div class="card">
+            <small>03 / NETWORKING</small>
+            <h3>Route & Service</h3>
+            <p>
+                Application exposure through OpenShift
+                Services and HTTPS Routes.
+            </p>
+        </div>
+
+        <div class="card">
+            <small>04 / SECURITY</small>
+            <h3 class="green">Restricted Execution</h3>
+            <p>
+                Non-root execution, dropped Linux capabilities,
+                and disabled privilege escalation.
+            </p>
+        </div>
+
+    </section>
+
+    <h3 class="section-title">Platform Engineering Roadmap</h3>
+
+    <section class="grid">
+
+        <div class="card">
+            <small>PHASE 01</small>
+            <h3 class="green">Application Deployment</h3>
+            <p>OpenShift Deployment, Pods, Services and Routes.</p>
+        </div>
+
+        <div class="card">
+            <small>PHASE 02</small>
+            <h3 class="accent">CI/CD Automation</h3>
+            <p>Planned pipeline automation using Tekton.</p>
+        </div>
+
+        <div class="card">
+            <small>PHASE 03</small>
+            <h3 class="accent">GitOps</h3>
+            <p>Planned declarative delivery using Argo CD.</p>
+        </div>
+
+        <div class="card">
+            <small>PHASE 04</small>
+            <h3 class="accent">Observability</h3>
+            <p>Planned monitoring, metrics and application visibility.</p>
+        </div>
+
+    </section>
+
+    <section class="info">
+        <h3 style="margin-bottom:12px;">Environment Information</h3>
+        <p>
+            Platform: Red Hat OpenShift<br>
+            Project: mohamed-nasser-dev<br>
+            Application: enterprise-dashboard<br>
+            Exposure: HTTPS Route<br>
+            Environment: Developer Sandbox<br>
+            Dashboard Type: Platform Overview
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    Enterprise Platform Engineering Lab |
+    Built on Red Hat OpenShift Developer Sandbox
+</footer>
+
+</body>
+</html>
